@@ -42,7 +42,7 @@ _CLASSES = {
 }
 
 
-# ---------------------------------------------------------------- parsing
+
 def parse(regex: str) -> _Node:
     """Parse a regex string into an AST. Raise RegexSyntaxError on bad input."""
     if not isinstance(regex, str) or regex == "":
@@ -122,7 +122,7 @@ def parse(regex: str) -> _Node:
     return tree
 
 
-# ------------------------------------------------- Thompson's construction
+
 class _Builder:
     def __init__(self):
         self.count = 0

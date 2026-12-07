@@ -32,6 +32,7 @@ and discarded by the scanner instead of being emitted.
 
 from __future__ import annotations
 
+import re
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -123,6 +124,14 @@ def can_match_empty(regex):
 
     return result
 
+def _fix_escapes(text: str) -> str:
+    """Double any backslash that isn't a valid JSON escape (\\+ -> \\\\+)."""
+    return re.sub(
+        r'\\(["\\/bfnrtu])|\\',
+        lambda m: m.group(0) if m.group(1) else "\\\\",
+        text,
+    )
+
 def load_spec(source: str | Path) -> TokenSpec:
     """Load and validate a token specification from a JSON file path or a
     JSON string.
@@ -150,8 +159,8 @@ def load_spec(source: str | Path) -> TokenSpec:
         else:
             text = Path(source).read_text(encoding="utf-8")
 
-        data = json.loads(text)
-
+        data = json.loads(_fix_escapes(text))
+        
     except json.JSONDecodeError:
         raise SpecError("Invalid JSON format")
     except OSError:

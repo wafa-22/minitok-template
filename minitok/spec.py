@@ -104,7 +104,10 @@ def can_match_empty(regex):
             end = regex.find(">", i)
             if end == -1:
                 raise SpecError("Invalid shorthand")
-            i = end + 1
+            if regex[i + 1:end].isalpha():   # <letter>, <digit>, ...
+                i = end + 1
+            else:                            # plain '<' character, e.g. in <|>
+                i += 1
             empty = False
 
         else:
@@ -160,7 +163,7 @@ def load_spec(source: str | Path) -> TokenSpec:
             text = Path(source).read_text(encoding="utf-8")
 
         data = json.loads(_fix_escapes(text))
-        
+
     except json.JSONDecodeError:
         raise SpecError("Invalid JSON format")
     except OSError:

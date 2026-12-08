@@ -5,10 +5,10 @@ write "Individual work" in the table below.
 
 ## Team
 
-| Name | Student ID | GitHub username |
-|---|---|---|
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+| Name                   | Student ID | GitHub username |
+|------------------------|------------|-----------------|
+| Wafa Abdulalem Alsoufi | 202005871  | wafa-22         |
+| Lubna Nabeel Mahmoud   | 202400606 | lubn48          |
 
 ## Contributions
 
@@ -17,5 +17,5 @@ report sections). The shares must sum to 100%.
 
 | Member | Main contributions | Approx. share |
 |---|---|---|
-| <!-- name --> | <!-- e.g. A1 spec loader, A2 regex parser, CLI, report §comparison --> | <!-- % --> |
-| <!-- name --> | <!-- e.g. A3 determinization, A4 scanner, examples, report §theory --> | <!-- % --> |
+| Wafa | A1: Token specification and validation. A2: Regex parser and NFA compiler. Part B: Running experiments, testing, results analysis, and report preparation. Bonus: Results analysis and report section. README documentation, contribution sheet preparation, testing and debugging. | 50% |
+| Lubna | A2: Code refinements. A3: NFA-to-DFA conversion. A4: Maximal-munch scanner and CLI. Part B: tiktoken comparison script. Bonus: BPE implementation from scratch and comparison code. Testing and debugging. | 50% |

@@ -127,3 +127,65 @@ Partial bonus is not awarded; the gate is all-or-nothing.
    run at least once (even if red).
 2. **Final submission:** the last push before the deadline announced on
    Blackboard is graded.
+
+## Project Implementation
+- A1: Token specification and validation.
+- A2: Regular expression parsing and NFA construction.
+- A3: NFA-to-DFA conversion using subset construction.
+- A4: Maximal-munch scanner and command-line interface.
+- Part B: Tokenization comparison using tiktoken (cl100k_base).
+- Bonus: BPE implementation from scratch.
+
+## How to Run
+
+### Install Part B dependency
+
+```bash
+pip install tiktoken
+```
+
+### Run the tokenizer
+
+```bash
+python -m minitok tokenize examples/tokens.json examples/sample.mini
+```
+
+### Run the tests
+
+```bash
+python -m unittest discover -s tests
+```
+
+### Run the autograder
+
+```bash
+python grading/run_tests.py
+```
+
+### Run Part B and Bonus Comparison
+
+```bash
+python partb/compare.py
+```
+
+## Testing Results
+
+| Component | Result |
+|---|---|
+| A1 | 10/10 points |
+| A2 | 20/20 points |
+| A3 | 20/20 points |
+| A4 | 20/20 points |
+| Total Base Autograder Score | 70/70 points |
+| Bonus BPE Tests | 8/8 passed |
+
+These results were obtained using the local autograder.
+
+## Tools used
+
+- Python
+- PyCharm
+- Git and GitHub
+- GitHub Actions
+- OpenAI tiktoken (Part B only)
+- ChatGPT: Assistance with writing some parts of the code, debugging, troubleshooting, understanding error messages.
